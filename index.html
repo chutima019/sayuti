@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story - Valentine's Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --hot-pink: #ff2d55;
+            --neon-pink: #ff007f;
+            --soft-white: #f0f0f0;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--black);
+            color: var(--soft-white);
+            font-family: 'Kanit', sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* พื้นหลังหัวใจลอย */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .hero-container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #2a0010 0%, #0a0a0a 100%);
+        }
+
+        h1.main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: var(--neon-pink);
+            text-shadow: 0 0 15px var(--neon-pink);
+            margin-bottom: 5px;
+        }
+
+        .anniversary-date {
+            font-size: 1.2rem;
+            color: var(--soft-white);
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        /* กล่องนับเวลา */
+        .counter-wrapper {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .counter-box {
+            background: rgba(255, 45, 85, 0.1);
+            min-width: 90px;
+            padding: 20px 10px;
+            border-radius: 15px;
+            border: 1px solid var(--hot-pink);
+            box-shadow: 0 0 15px rgba(255, 45, 85, 0.2);
+            transition: 0.3s;
+        }
+
+        .counter-box:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 45, 85, 0.2);
+        }
+
+        .number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--neon-pink);
+        }
+
+        .label {
+            font-size: 0.9rem;
+            color: var(--soft-white);
+        }
+
+        /* ส่วน Surprise */
+        .gift-section {
+            padding: 100px 20px;
+        }
+
+        .gift-box {
+            font-size: 100px;
+            cursor: pointer;
+            filter: drop-shadow(0 0 15px var(--hot-pink));
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        #reveal-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s;
+            margin-top: 50px;
+        }
+
+        .photo-card {
+            max-width: 350px;
+            margin: 0 auto;
+            border: 10px solid white;
+            transform: rotate(-2deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .photo-card img { width: 100%; display: block; }
+
+        .love-letter {
+            max-width: 500px;
+            margin: 40px auto;
+            line-height: 2;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0 30px 0 30px;
+            border-right: 3px solid var(--neon-pink);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <section class="hero-container">
+        <h1 class="main-title">Happy Valentine's Day</h1>
+        <div class="anniversary-date">SINCE 02.10.2024</div>
+        
+        <p style="margin-bottom: 20px;">เราใช้เวลาเดินทางร่วมกันมาแล้ว...</p>
+        
+        <div class="counter-wrapper">
+            <div class="counter-box">
+                <span class="number" id="days">0</span>
+                <span class="label">วัน</span>
+            </div>
+            <div class="counter-box">
+                <span class="number" id="hours">00</span>
+                <span class="label">ชั่วโมง</span>
+            </div>
+            <div class="counter-box">
+                <span class="number" id="minutes">00</span>
+                <span class="label">นาที</span>
+            </div>
+            <div class="counter-box">
+                <span class="number" id="seconds">00</span>
+                <span class="label">วินาที</span>
+            </div>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 0.9rem; opacity: 0.6;">เลื่อนลงเพื่อดูเซอร์ไพรส์ 👇</p>
+    </section>
+
+    <section class="gift-section">
+        <div class="gift-box" onclick="revealSurprise()">🎁</div>
+        <div id="reveal-content">
+            <div class="photo-card">
+                <img src="https://via.placeholder.com/400x500/ff2d55/ffffff?text=Our+Happy+Time" alt="Our Photo">
+            </div>
+            <div class="love-letter">
+                "ถึงที่รัก... <br>
+                ตั้งแต่วันที่ 2 ตุลาคม 67 จนถึงวันนี้ <br>
+                ไม่มีวันไหนเลยที่เค้าไม่ดีใจที่มีเธออยู่ข้างๆ <br>
+                ขอบคุณที่อดทนและน่ารักกับเค้าเสมอมา <br>
+                วาเลนไทน์ปีนี้และปีต่อๆ ไป อยู่ด้วยกันแบบนี้ตลอดไปนะ" <br>
+                <strong style="color: var(--neon-pink);">รักคุณที่สุด ❤️</strong>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ตั้งค่าวันที่เริ่มคบกัน (ปี ค.ศ., เดือน 0-11, วัน)
+        // เดือนตุลาคม คือ เลข 9 (เพราะเริ่มนับจาก 0 = มกราคม)
+        const startDate = new Date(2024, 9, 2, 0, 0, 0); 
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        function revealSurprise() {
+            const content = document.getElementById('reveal-content');
+            const gift = document.querySelector('.gift-box');
+            content.style.display = 'block';
+            gift.style.display = 'none';
+            setTimeout(() => content.style.opacity = '1', 100);
+        }
+
+        // --- Canvas Background Code ---
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let hearts = [];
+        function Heart() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 1;
+            this.speedY = Math.random() * 1 + 0.5;
+            this.opacity = Math.random() * 0.8;
+        }
+        Heart.prototype.draw = function() {
+            ctx.fillStyle = `rgba(255, 45, 85, ${this.opacity})`;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        Heart.prototype.update = function() {
+            this.y -= this.speedY;
+            if (this.y < 0) this.y = canvas.height;
+        }
+        for (let i = 0; i < 150; i++) hearts.push(new Heart());
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hearts.forEach(h => { h.update(); h.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
